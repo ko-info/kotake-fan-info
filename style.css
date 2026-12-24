@@ -1354,3 +1354,13 @@ body.calendar-modal-open {
     font-size: 13px;
   }
 }
+
+/* フッターのリンク */
+.site-footer a {
+  color: rgba(255,255,255,.8);
+  transition: color .3s ease;
+}
+
+.site-footer a:hover {
+  color: #FFFFFF;
+}
