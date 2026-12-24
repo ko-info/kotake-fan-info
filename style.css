@@ -1227,3 +1227,130 @@ body.calendar-modal-open {
   z-index: 5;
   cursor: pointer;
 }
+
+/* =====================================
+   INFORMATION
+   お知らせ一覧・詳細ページ
+===================================== */
+
+/* お知らせカード全体をリンクにする */
+.information-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.information-card {
+  height: 100%;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.information-card-link:hover .information-card {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(23, 43, 73, .08);
+  border-color: rgba(197, 164, 93, .6);
+}
+
+.information-card h3 {
+  color: var(--dark-navy);
+}
+
+.information-readmore {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.information-card-link:hover .information-readmore {
+  color: var(--gold);
+}
+
+.information-id-error {
+  color: #B65B5B !important;
+  font-size: 11px !important;
+}
+
+
+/* 詳細ページ */
+.information-detail-section {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.information-detail-card {
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+}
+
+.information-detail-date {
+  margin: 0 0 12px;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.information-detail-card h2 {
+  margin: 0 0 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--dark-navy);
+  font-size: 23px;
+}
+
+.information-detail-body {
+  color: var(--dark-navy);
+  font-size: 14px;
+  line-height: 2.1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.information-related-link {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.information-related-link a {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.information-related-link a:hover {
+  color: var(--gold);
+}
+
+
+/* フッターのお問い合わせリンク */
+.site-footer a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  opacity: .75;
+}
+
+
+@media (max-width: 760px) {
+  .information-detail-card {
+    padding: 22px 18px;
+  }
+
+  .information-detail-card h2 {
+    font-size: 19px;
+  }
+
+  .information-detail-body {
+    font-size: 13px;
+  }
+}

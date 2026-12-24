@@ -1,20 +1,19 @@
-
 /* =====================================
    KOTAKE SEIGIKAN FAN INFORMATION
    Google Sheets CSV連携
 ===================================== */
 
-// Googleスプレッドシートの各タブ
+// 新しいGoogleスプレッドシートのURL
 const CSV_URLS = {
-  schedule: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSf3y8jxxemEA1sE0IF4lufXxrzfCHSiF56K1vFHCS0rLcZKx4Uj802sh-CL-ReCiIOoUIhDUTJs_T/pub?gid=0&single=true&output=csv",
+  schedule: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhxK1DwPjQQLjA4j8690E9gI3IONRPlhBTF0npKpC7onqF8gJTjqDdEbQkNxeVSl1SFavrFtl-kd9s/pub?gid=0&single=true&output=csv",
 
-  youtube: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSf3y8jxxemEA1sE0IF4lufXxrzfCHSiF56K1vFHCS0rLcZKx4Uj802sh-CL-ReCiIOoUIhDUTJs_T/pub?gid=1481615650&single=true&output=csv",
+  youtube: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhxK1DwPjQQLjA4j8690E9gI3IONRPlhBTF0npKpC7onqF8gJTjqDdEbQkNxeVSl1SFavrFtl-kd9s/pub?gid=1772420916&single=true&output=csv",
 
-  radioEpisodes: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSf3y8jxxemEA1sE0IF4lufXxrzfCHSiF56K1vFHCS0rLcZKx4Uj802sh-CL-ReCiIOoUIhDUTJs_T/pub?gid=1702046273&single=true&output=csv",
+  radioEpisodes: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhxK1DwPjQQLjA4j8690E9gI3IONRPlhBTF0npKpC7onqF8gJTjqDdEbQkNxeVSl1SFavrFtl-kd9s/pub?gid=1279291951&single=true&output=csv",
 
-  radioLinks: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSf3y8jxxemEA1sE0IF4lufXxrzfCHSiF56K1vFHCS0rLcZKx4Uj802sh-CL-ReCiIOoUIhDUTJs_T/pub?gid=755897056&single=true&output=csv",
+  radioLinks: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhxK1DwPjQQLjA4j8690E9gI3IONRPlhBTF0npKpC7onqF8gJTjqDdEbQkNxeVSl1SFavrFtl-kd9s/pub?gid=1285019348&single=true&output=csv",
 
-  information: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSf3y8jxxemEA1sE0IF4lufXxrzfCHSiF56K1vFHCS0rLcZKx4Uj802sh-CL-ReCiIOoUIhDUTJs_T/pub?gid=1933317422&single=true&output=csv"
+  information: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhxK1DwPjQQLjA4j8690E9gI3IONRPlhBTF0npKpC7onqF8gJTjqDdEbQkNxeVSl1SFavrFtl-kd9s/pub?gid=1676504392&single=true&output=csv"
 };
 
 
@@ -43,14 +42,12 @@ function normalizeDate(value) {
 
   const text = String(value).trim();
 
-  // YYYY-MM-DD または YYYY/MM/DD
   const ymd = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
 
   if (ymd) {
     return `${ymd[1]}-${String(ymd[2]).padStart(2, "0")}-${String(ymd[3]).padStart(2, "0")}`;
   }
 
-  // M/D/YYYY または MM/DD/YYYY
   const mdy = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
 
   if (mdy) {
@@ -179,8 +176,6 @@ function platformCard(item) {
 // CSV読み込み
 // =====================================
 
-// CSVを正しく読み取る
-// カンマや改行を含む文章にも対応
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -227,12 +222,10 @@ function parseCSV(text) {
 
   if (!rows.length) return [];
 
-  // 見出し行
   const headers = rows[0].map(header =>
     header.replace(/^\uFEFF/, "").trim()
   );
 
-  // データ行をオブジェクトに変換
   return rows.slice(1).map(cells => {
     const item = {};
 
@@ -487,41 +480,114 @@ function renderRadio() {
 
 
 // =====================================
-// お知らせ
+// INFORMATION
 // =====================================
 
+// 詳細ページのURLを作る
+function informationDetailURL(id) {
+  return `information-detail.html?id=${encodeURIComponent(id)}`;
+}
+
+
+// お知らせを新しい順に並べる
+function getSortedInformation() {
+  return [...siteData.information].sort((a, b) =>
+    String(b.date || "").localeCompare(String(a.date || ""))
+  );
+}
+
+
+// お知らせ一覧カード
+function informationCard(item) {
+  const id = String(item.id || "").trim();
+
+  if (!id) {
+    return `
+      <article class="content-card">
+        <p>${escapeHTML(displayDate(item.date || ""))}</p>
+        <h3>${escapeHTML(item.title || "タイトル未設定")}</h3>
+        <p class="information-id-error">詳細ページのIDが設定されていません。</p>
+      </article>
+    `;
+  }
+
+  return `
+    <a class="information-card-link"
+       href="${escapeHTML(informationDetailURL(id))}">
+      <article class="content-card information-card">
+        <p>${escapeHTML(displayDate(item.date || ""))}</p>
+        <h3>${escapeHTML(item.title || "タイトル未設定")}</h3>
+        <span class="information-readmore">詳細を見る →</span>
+      </article>
+    </a>
+  `;
+}
+
+
+// 一覧とHOMEのプレビュー
 function renderInformation() {
   const list = document.getElementById("information-list");
   const preview = document.getElementById("information-preview");
 
-  const items = [...siteData.information].sort((a, b) =>
-    String(b.date).localeCompare(String(a.date))
-  );
+  const items = getSortedInformation();
 
   if (list) {
     list.innerHTML = items.length
-      ? items.map(item => `
-          <article class="content-card">
-            <p>${escapeHTML(displayDate(item.date || ""))}</p>
-            <h3>${escapeHTML(item.title || "")}</h3>
-            <p>${escapeHTML(item.body || item.description || "")}</p>
-            ${linkHTML(item.url)}
-          </article>
-        `).join("")
+      ? items.map(informationCard).join("")
       : emptyMessage("現在、お知らせはありません。");
   }
 
   if (preview) {
     preview.innerHTML = items.length
-      ? items.slice(0, 2).map(item => `
-          <article class="content-card">
-            <p>${escapeHTML(displayDate(item.date || ""))}</p>
-            <h3>${escapeHTML(item.title || "")}</h3>
-            <p>${escapeHTML(item.body || item.description || "")}</p>
-          </article>
-        `).join("")
+      ? items.slice(0, 2).map(informationCard).join("")
       : emptyMessage("現在、お知らせはありません。");
   }
+}
+
+
+// 詳細ページ
+function renderInformationDetail() {
+  const container = document.getElementById("information-detail");
+  if (!container) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  if (!id) {
+    container.innerHTML = emptyMessage("お知らせが指定されていません。");
+    return;
+  }
+
+  const item = siteData.information.find(entry =>
+    String(entry.id || "").trim() === id
+  );
+
+  if (!item) {
+    container.innerHTML = emptyMessage("該当するお知らせが見つかりませんでした。");
+    return;
+  }
+
+  const relatedURL = safeURL(item.url);
+
+  container.innerHTML = `
+    <article class="information-detail-card">
+      <p class="information-detail-date">
+        ${escapeHTML(displayDate(item.date || ""))}
+      </p>
+
+      <h2>${escapeHTML(item.title || "お知らせ")}</h2>
+
+      <div class="information-detail-body">${escapeHTML(item.body || "")}</div>
+
+      ${relatedURL
+        ? `<p class="information-related-link">
+             <a href="${escapeHTML(relatedURL)}" target="_blank" rel="noopener">
+               関連リンクを見る →
+             </a>
+           </p>`
+        : ""}
+    </article>
+  `;
 }
 
 
@@ -536,6 +602,7 @@ function renderAll() {
   renderSchedule();
   renderRadio();
   renderInformation();
+  renderInformationDetail();
 }
 
 
