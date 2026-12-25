@@ -1364,3 +1364,17 @@ body.calendar-modal-open {
 .site-footer a:hover {
   color: #FFFFFF;
 }
+
+/* フッター運営アカウント */
+.footer-sns {
+  margin-top: 18px !important;
+}
+
+.footer-sns a {
+  color: rgba(255,255,255,.8);
+  transition: color .3s ease;
+}
+
+.footer-sns a:hover {
+  color: #FFFFFF;
+}
