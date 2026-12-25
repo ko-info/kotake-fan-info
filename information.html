@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -11,9 +12,24 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+
+  <style>
+    .information-page .button.button-gold {
+      background-color: #234A78;
+      color: #FFFFFF;
+      border-color: #234A78;
+    }
+
+    .information-page .button.button-gold:hover {
+      background-color: #172B49;
+      color: #FFFFFF;
+      border-color: #172B49;
+    }
+  </style>
 </head>
 
-<body>
+<body class="information-page">
+
   <header class="site-header">
     <a class="site-logo" href="index.html" aria-label="HOME">
       <img src="images/header.png" alt="こたけ正義感 FAN INFORMATION">
@@ -35,21 +51,18 @@
 
   <main class="page-main">
 
-    <!-- PAGE TITLE -->
     <section class="page-title">
       <p>INFORMATION</p>
       <h1>お知らせ</h1>
       <span>サイトからのお知らせ・更新情報</span>
     </section>
 
-    <!-- INFORMATION LIST -->
     <section class="section">
       <div id="information-list" class="content-list">
         <p class="loading-message">お知らせを読み込んでいます...</p>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="section section-gray">
       <div class="notice-box">
         <h2>お問い合わせ</h2>
@@ -66,7 +79,6 @@
       </div>
     </section>
 
-    <!-- SITE X -->
     <section class="section">
       <div class="notice-box">
         <h2>運営アカウント</h2>
@@ -82,7 +94,6 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section class="section section-gray">
       <div class="notice-box">
         <h2>当サイトについて</h2>
@@ -100,7 +111,6 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
     <p class="footer-title">KOTAKE SEIGIKAN FAN INFORMATION</p>
     <p>当サイトは非公式のファンサイトです。</p>
@@ -125,3 +135,4 @@
 
 </body>
 </html>
+```
